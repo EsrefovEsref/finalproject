@@ -1,0 +1,44 @@
+﻿
+
+@model List<Cargo>;
+
+<div class="basket">
+
+    <div class="filter-cargo w-75 m-auto">
+        <a href="/User/AllCargo/0" class="btn btn-success">All</a>
+        <a href="/User/AllCargo/1" class="btn btn-success">Testiq olundu</a>
+        <a href="/User/AllCargo/2" class="btn btn-success">Yoldadir</a>
+        <a href="/User/AllCargo/3" class="btn btn-success">Tehvil verildi</a>
+    </div>
+
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Location</th>
+                <th>Tools</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CargoDate</td>
+                    <td>@item.CargoUser.UserName</td>
+                    <td>@item.CargoLevel.LevelName</td>
+                    <td>
+                        <a href="/User/CargoRead/@item.CargoId">Read</a>
+                        <a href="/User/CargoDel/@item.CargoId" class="btn btn-danger">x</a>
+
+                    </td>
+                </tr>
+
+            }
+
+        </tbody>
+    </table>
+</div>

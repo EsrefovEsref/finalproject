@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Readmore";
+}
+
+@model Product;
+
+<div class="Readmore">
+    <img src="/Img/@Model.ProductPhoto" alt="Photo">
+    <h1 class="text-light">@Model.ProductName</h1>
+    <p class="text-light">$@Model.ProductPrice</p>
+    <p class="text-light">@Model.ProductText</p>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <form action="/User/Sebeteat/@Model.ProductId" method="post">
+            <input type="text" placeholder="Color" name="SebetColor" />
+            <input type="text" placeholder="Count" name="SebetCount" />
+            <button class="btn btn-success d-block m-auto my-2">Səbətə əlavə et</button>
+        </form>
+    }
+
+
+
+</div>

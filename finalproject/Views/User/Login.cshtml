@@ -1,0 +1,12 @@
+﻿
+@model User
+
+<div class="log">
+    <h2 class="text-light m-auto">Login</h2>
+    <form action="/User/Login" method="post">
+        <input type="text" placeholder="adi daxil edin" name="UserNickname">
+        <input type="text" placeholder="parol daxil edin" name="UserPassword">
+        <button class="login">Login</button>
+    </form>
+    <a href="/User/Registr" class="btn btn-info">Qeydiyyatdan Keç</a>
+</div>

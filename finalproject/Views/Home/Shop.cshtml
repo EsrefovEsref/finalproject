@@ -1,0 +1,56 @@
+﻿@using System.Security.Claims;
+@model List<Product>
+
+
+<section class="s2">
+
+
+    <div class="yuxari">
+        <input type="text" placeholder="Search" id="search">
+         <a href="#" class="btn btn-light">Filter</a>
+       
+
+    </div>
+
+    <div class="axtaris">
+        <form action="/Home/Shop" method="post">
+            <input type="text" name="min" placeholder="min" />
+            <input type="text" name="max" placeholder="max" />
+            <button>Filter</button>
+        </form>
+    </div>
+
+
+    <div class="esas">
+        @foreach (var item in Model)
+        {
+            <div class="mehsul">
+                <div class="Sekil">
+                <img src="/Img/@item.ProductPhoto" alt="" />
+                </div>
+                <p>@item.ProductName  <a href="#" class="fa-regular fa-heart"></a></p>
+                <span>$@item.ProductPrice</span>    
+                
+                @if (User.Identity.IsAuthenticated)
+                {
+                    @if (User.FindFirst(ClaimTypes.Role).Value == "Admin")
+                    {
+                        <a href="/Home/Delete/@item.ProductId" class="btn btn-danger duyme">Delete</a>
+                        <a href="/Home/Edit/@item.ProductId" class="btn btn-info duyme">Edit</a>
+                        
+                    }
+                }
+
+                else
+                {
+                    <a href="/User/Login/" class="btn btn-info duyme">Daxil olun</a>             
+                    
+                }
+                 <a href=" /Home/Readmore/@item.ProductId" class="btn btn-success duyme">More</a>
+
+            </div>
+
+        }
+
+    </div>
+</section>

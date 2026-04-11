@@ -1,0 +1,46 @@
+﻿@model List<Sebet>;
+
+
+<div class="basket">
+
+   
+    @{
+        var sira = 0;
+    }
+
+    <form action="/User/Sifariset" method="post">
+        <table border="1" class="table">
+            <thead>
+                <tr>
+                    <th>Şəkil</th>
+                    <th>Məhsul</th>
+                    <th>Say</th>
+                    <th>Reng</th>
+                    <th>Qiymət</th>
+                    <th>Sil</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><img src="/Img/@item.SebetProduct.ProductPhoto" alt="" /></td>
+                        <td>@item.SebetProduct.ProductName</td>
+                        <td> <input type="text" name="[@sira].BaglamaCount" value="@item.SebetCount" readonly /></td>
+                        <td>
+                            <input type="text" name="[@sira].BaglamaColor" value="@item.SebetColor" readonly />
+                            <input type="hidden" name="[@sira].BaglamaProductId" value="@item.SebetProduct.ProductId" readonly />
+                        </td>
+                        <td>@item.SebetProduct.ProductPrice</td>
+                        <td><a href="/User/Sebetsil/@item.SebetId" class="btn btn-danger">X</a></td>
+                    </tr>
+
+                    sira++;
+
+                }
+            </tbody>
+        </table>
+
+        <button class="btn btn-success">Sifaris Et</button>
+    </form>
+</div>

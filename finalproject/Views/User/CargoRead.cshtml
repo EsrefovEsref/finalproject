@@ -1,0 +1,32 @@
+﻿
+
+@model List<Baglama>;
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Color</th>
+            <th>Count</th>
+
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="/Img/@item.BaglamaProduct.ProductPhoto" alt="Alternate Text" />
+                </td>
+                <td>@item.BaglamaProduct.ProductName</td>
+                <td>@item.BaglamaColor</td>
+                <td>@item.BaglamaCount</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

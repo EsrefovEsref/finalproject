@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@* <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicators/dots -->
+    <div class="carousel-indicators karusel">
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- The slideshow/carousel -->
+    <div class="carousel-inner">
+        <div class="carousel-item active div3">
+            <img src="https://startbootstrap.github.io/startbootstrap-agency/assets/img/portfolio/4.jpg" alt="" class="d-block" style="width:100%">
+        </div>
+        <div class="carousel-item div3">
+            <img src="https://startbootstrap.github.io/startbootstrap-agency/assets/img/portfolio/5.jpg" alt="" class="d-block" style="width:100%">
+        </div>
+        <div class="carousel-item div3">
+            <img src="https://startbootstrap.github.io/startbootstrap-agency/assets/img/portfolio/3.jpg" alt="" class="d-block" style="width:100%">
+        </div>
+    </div>
+
+    <!-- Left and right controls/icons -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon fa-solid fa-chevron-left"></span>
+    </button>
+    <button class="carousel-control-next " type="button" data-bs-target="#demo" data-bs-slide="next">
+        <span class="carousel-control-next-icon fa-solid fa-chevron-right"></span>
+    </button>
+</div> *@
+
+
+<div class="swiper mySwiper w-100">
+    <div class="swiper-wrapper w-100 karusel">
+        <div class="swiper-slide div3">
+            <img src="/Img/14pm.jpg" alt="" class="d-block" style="width:100%">
+        </div>
+        <div class="swiper-slide div3">
+            <img src="/Img/s24.png" alt="" class="d-block" style="width:100%">
+        </div>
+        <div class="swiper-slide div3">
+            <img src="/Img/note11.jpg" alt="" class="d-block" style="width:100%">
+        </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+</div>
+
+
+
+<section class="s2">
+
+    <div class="esas">
+        <div class="basliq">
+            <h1 class="text-light">Daha Çox Baxılan Məhsullar</h1>
+        </div>
+
+        @foreach (var item in Model)
+        {
+            <div class="mehsul">
+                <div class="Sekil">
+                <img src="/Img/@item.ProductPhoto" alt="" />
+                </div>
+                <p>@item.ProductName  <a href="#" class="fa-regular fa-heart "></a></p>
+                <span>$@item.ProductPrice </span>
+            </div>
+            
+        }
+
+        <a href="/Home/Shop" class="btn btn-success dahachox">More</a>
+    </div>
+
+</section>
+
