@@ -44,7 +44,7 @@ namespace finalproject.Controllers
         {
             return View();
         }
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public IActionResult Add(Product product)
         {
@@ -53,7 +53,7 @@ namespace finalproject.Controllers
             _sql.SaveChanges();
             return RedirectToAction("Shop", "Home");
         }
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var a = _sql.Products.SingleOrDefault(x => x.ProductId == id);
@@ -68,7 +68,7 @@ namespace finalproject.Controllers
         { 
             return View(_sql.Products.SingleOrDefault(x=> x.ProductId == id));
         }
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public IActionResult Edit(Product product , int id) 
         { 
@@ -83,7 +83,7 @@ namespace finalproject.Controllers
             _sql.SaveChanges();
             return RedirectToAction("Shop", "Home");
         }
-        
+        [Authorize]
         public IActionResult Readmore(int id) 
         {
             var product = _sql.Products.SingleOrDefault(x => x.ProductId == id);
