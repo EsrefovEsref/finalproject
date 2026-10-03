@@ -76,11 +76,13 @@ namespace finalproject.Controllers
             return RedirectToAction("Login", "User");
         }
 
+        [Authorize]
         public IActionResult Sebet()
         {
             return View(_sql.Sebets.Include(x => x.SebetProduct).Where(x => x.SebetUserId == Convert.ToInt32(User.FindFirst(ClaimTypes.Sid).Value)).ToList());
         }
 
+        [Authorize]
         [HttpPost]
         public IActionResult Sebeteat(Sebet sebet , int id)
         {           
@@ -90,14 +92,14 @@ namespace finalproject.Controllers
             _sql.SaveChanges();
             return RedirectToAction("Sebet", "User");
         }
-
+        [Authorize]
         public IActionResult Sebetsil(int id) 
         {
             _sql.Sebets.Remove(_sql.Sebets.SingleOrDefault(x=> x.SebetId == id));
             _sql.SaveChanges();
             return RedirectToAction("Sebet" , "User"); 
         }
-
+        [Authorize]
         [HttpPost]
         public IActionResult Sifariset(List<Baglama> baglama , Cargo cargo)
         {
@@ -117,12 +119,13 @@ namespace finalproject.Controllers
             }
             return RedirectToAction("Cargo" , "User");
         }
+        [Authorize]
         public IActionResult Cargo()
         {
             return View(_sql.Cargos.Include(x=> x.CargoLevel).Where(x=> x.CargoUserId == Convert.ToInt32(User.FindFirst(ClaimTypes.Sid).Value)).ToList());
 
         }
-
+        [Authorize(Roles = "Admin")]
         public IActionResult AllCargo(int id)
         {
             var a = _sql.Cargos.Where(x => 1 == 1);
@@ -158,7 +161,7 @@ namespace finalproject.Controllers
         {
             return View(_sql.Baglamas.Include(x=> x.BaglamaProduct).Where(x=> x.BaglamaCargoId == id).ToList());
         }
-
+        [Authorize(Roles = "Admin")]
         public IActionResult CargoDel(int id)
         {
             _sql.Baglamas.RemoveRange(_sql.Baglamas.Where(x => x.BaglamaCargoId == id));
@@ -167,7 +170,7 @@ namespace finalproject.Controllers
             return RedirectToAction("AllCargo" , "User");
         }
 
-
+        [Authorize]
         public IActionResult PassChange() 
         {
             return View();
