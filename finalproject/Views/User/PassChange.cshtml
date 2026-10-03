@@ -3,6 +3,7 @@
 
 <div class="log">
     <form action="/User/PassChange" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <input type="text" placeholder="Kohne parol" name="UserPassword">
         <input type="text" placeholder="Yeni parol" name="NewPassword">
         <button class="login">Change</button>

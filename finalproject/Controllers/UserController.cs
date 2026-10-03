@@ -10,6 +10,8 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Data.OleDb;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 
 namespace finalproject.Controllers
 {
@@ -27,11 +29,10 @@ namespace finalproject.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(User user)
+        public async Task <IActionResult> Login(User user)
         {
-            user.UserPassword = GetMD5(user.UserPassword);
-            var a = _sql.Users.SingleOrDefault(x => x.UserNickname == user.UserNickname && x.UserPassword == user.UserPassword);
-            if (a!= null)
+            var a = _sql.Users.SingleOrDefault(x => x.UserNickname == user.UserNickname);
+            if (a!= null && BCrypt.Net.BCrypt.Verify(user.UserPassword,a.UserPassword))
             {
                 var claims = new List<Claim> {
                     new Claim(ClaimTypes.Name , a.UserNickname),
@@ -41,19 +42,21 @@ namespace finalproject.Controllers
                 var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 var princ = new ClaimsPrincipal(identity);
                 var props = new AuthenticationProperties();
-                HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, princ, props).Wait();
+                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, princ, props);
                 return RedirectToAction("Index", "Home");
             }
 
 
             else
             {
+                ModelState.AddModelError("","Istifadeci adi ve ya parol sehvdir");
                 return View();
             }
         }
-        public IActionResult Logout() 
+
+        public async Task <IActionResult> Logout() 
         { 
-            HttpContext.SignOutAsync().Wait();
+           await HttpContext.SignOutAsync();
             return RedirectToAction("Index","Home");
         
         }
@@ -66,7 +69,7 @@ namespace finalproject.Controllers
         [HttpPost]
         public IActionResult Registr(User user)
         {
-            user.UserPassword = GetMD5(user.UserPassword);      
+            user.UserPassword = BCrypt.Net.BCrypt.HashPassword(user.UserPassword);      
             user.UserRole = "Istifadeci";
             _sql.Users.Add(user);
             _sql.SaveChanges();
@@ -169,42 +172,26 @@ namespace finalproject.Controllers
         {
             return View();
         }
-
+        [Authorize]
         [HttpPost]
         public IActionResult PassChange(User user, string NewPassword, int id )
         {
             id= Convert.ToInt32(User.FindFirst(ClaimTypes.Sid).Value);
             var old = _sql.Users.SingleOrDefault(x=>x.UserId == id);
             //var newparol = GetMD5(user.UserPassword);
-            if (old.UserPassword.ToLower() == GetMD5(user.UserPassword).ToLower())
+            if (old!= null && BCrypt.Net.BCrypt.Verify(user.UserPassword, old.UserPassword))
             {
-                old.UserPassword = GetMD5(NewPassword);
+                old.UserPassword =BCrypt.Net.BCrypt.HashPassword(NewPassword);
                 _sql.SaveChanges();
                 return RedirectToAction("Login", "User");
             }
 
             else 
-            { 
+            {
+                ModelState.AddModelError("", "Kohne parol sehvdir");
                 return View();
             }
 
-        }
-
-
-        private string GetMD5(string input)
-        {
-            using (MD5 md5 = MD5.Create())
-            {
-                byte[] inputBytes = Encoding.ASCII.GetBytes(input);
-                byte[] hashBytes = md5.ComputeHash(inputBytes);
-
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < hashBytes.Length; i++)
-                {
-                    sb.Append(hashBytes[i].ToString("X2"));
-                }
-                return sb.ToString();
-            }
         }
     }
 }

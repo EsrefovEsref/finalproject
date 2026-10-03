@@ -44,7 +44,7 @@ namespace finalproject.Controllers
         {
             return View();
         }
-
+        [Authorize]
         [HttpPost]
         public IActionResult Add(Product product)
         {
@@ -53,10 +53,13 @@ namespace finalproject.Controllers
             _sql.SaveChanges();
             return RedirectToAction("Shop", "Home");
         }
-
+        [Authorize]
         public IActionResult Delete(int id)
         {
-            _sql.Products.Remove(_sql.Products.SingleOrDefault(x=> x.ProductId == id));
+            var a = _sql.Products.SingleOrDefault(x => x.ProductId == id);
+            if (a == null) return NotFound();
+
+            _sql.Products.Remove(a);
             _sql.SaveChanges();
             return RedirectToAction("Shop","Home");
         }
@@ -65,11 +68,12 @@ namespace finalproject.Controllers
         { 
             return View(_sql.Products.SingleOrDefault(x=> x.ProductId == id));
         }
-
+        [Authorize]
         [HttpPost]
         public IActionResult Edit(Product product , int id) 
         { 
             var a = _sql.Products.SingleOrDefault(x=> x.ProductId == id);
+            if (a == null) return NotFound();
 
             a.ProductName = product.ProductName;
             a.ProductPhoto = product.ProductPhoto;
@@ -79,12 +83,13 @@ namespace finalproject.Controllers
             _sql.SaveChanges();
             return RedirectToAction("Shop", "Home");
         }
-
+        
         public IActionResult Readmore(int id) 
         {
-
+            var product = _sql.Products.SingleOrDefault(x => x.ProductId == id);
+            if (product == null) return NotFound();
             _sql.SaveChanges();
-            return View(_sql.Products.SingleOrDefault(x => x.ProductId == id));
+            return View(product);
 
         }
 

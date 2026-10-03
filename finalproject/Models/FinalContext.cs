@@ -8,10 +8,6 @@ namespace finalproject.Models
 {
     public partial class FinalContext : DbContext
     {
-        public FinalContext()
-        {
-        }
-
         public FinalContext(DbContextOptions<FinalContext> options)
             : base(options)
         {
@@ -19,19 +15,11 @@ namespace finalproject.Models
 
         public virtual DbSet<Baglama> Baglamas { get; set; }
         public virtual DbSet<Cargo> Cargos { get; set; }
+        public virtual DbSet<Color> Colors { get; set; }
         public virtual DbSet<Level> Levels { get; set; }
         public virtual DbSet<Product> Products { get; set; }
         public virtual DbSet<Sebet> Sebets { get; set; }
         public virtual DbSet<User> Users { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseSqlServer("Server=DESKTOP-95KQ6G8\\SQLEXPRESS;Database=Final;Trusted_Connection=True;");
-            }
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -74,6 +62,13 @@ namespace finalproject.Models
                     .WithMany(p => p.Cargos)
                     .HasForeignKey(d => d.CargoUserId)
                     .HasConstraintName("FK__Cargo__CargoUser__5441852A");
+            });
+
+            modelBuilder.Entity<Color>(entity =>
+            {
+                entity.ToTable("color");
+
+                entity.Property(e => e.ColorName).HasMaxLength(100);
             });
 
             modelBuilder.Entity<Level>(entity =>
