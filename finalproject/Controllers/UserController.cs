@@ -178,7 +178,6 @@ namespace finalproject.Controllers
         {
             id= Convert.ToInt32(User.FindFirst(ClaimTypes.Sid).Value);
             var old = _sql.Users.SingleOrDefault(x=>x.UserId == id);
-            //var newparol = GetMD5(user.UserPassword);
             if (old!= null && BCrypt.Net.BCrypt.Verify(user.UserPassword, old.UserPassword))
             {
                 old.UserPassword =BCrypt.Net.BCrypt.HashPassword(NewPassword);
